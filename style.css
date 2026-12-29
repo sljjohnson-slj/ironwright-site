@@ -1,0 +1,37 @@
+/* Colours from Ironwright/Views/Theme/Theme.swift. */
+:root {
+  --background: #0e121c; --card: #1d2331; --accent: #ff9a4a; --action: #c24a1a; --text: #f3f5f9; --quiet: #b0b8c8;
+  --display: "Futura-CondensedExtraBold", "Futura", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font: 1.0625rem/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+header {
+  display: flex; flex-direction: column; align-items: center; padding: 3.25rem 1.25rem 1.75rem;
+  position: relative; isolation: isolate;
+}
+/* The wall fades out completely, so no edge shows beneath it. */
+header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: url("wall.jpg") top center / cover;
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 60%, transparent 97%);
+  mask-image: linear-gradient(rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 60%, transparent 97%);
+}
+.plate { width: 7.5rem; height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.6)); }
+.name { width: min(21rem, 82vw); height: auto; margin: 1rem 0 1.5rem; filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.7)); }
+nav { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 99px; background: rgb(14 18 28 / 0.82); }
+nav a { padding: 0.55rem 1.35rem; border-radius: 99px; color: var(--text); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--card); }
+nav a[aria-current] { background: var(--action); color: #fff; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+h1 { margin: 0.5rem 0 1rem; font: 800 2.5rem/1.1 var(--display); }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; line-height: 1.3; }
+h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
+section { margin: 0 0 0.75rem; padding: 1.1rem 1.25rem; border-radius: 1.1rem; background: var(--card); }
+section h2 { margin: 0; font-size: 1.125rem; }
+section p { margin: 0.4rem 0 0; color: var(--quiet); }
+section p:first-child { margin-top: 0; }
+section strong { color: var(--text); }
+.small { color: var(--quiet); font-size: 0.9375rem; }
+main a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+mark { padding: 0 0.3em; border-radius: 0.3em; background: #ffd60a; color: #000; }
