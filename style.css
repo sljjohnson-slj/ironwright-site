@@ -33,5 +33,10 @@ section p:first-child { margin-top: 0; }
 section strong { color: var(--text); }
 .small { color: var(--quiet); font-size: 0.9375rem; }
 main a { color: var(--accent); overflow-wrap: anywhere; }
+main .button {
+  display: inline-block; padding: 0.8rem 1.5rem; border-radius: 99px; background: var(--action); color: #fff;
+  font-weight: 600; text-align: center; text-decoration: none;
+}
+main .button:hover { filter: brightness(1.1); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 mark { padding: 0 0.3em; border-radius: 0.3em; background: #ffd60a; color: #000; }
